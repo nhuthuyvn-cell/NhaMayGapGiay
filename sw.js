@@ -1,9 +1,11 @@
-const CACHE_NAME = 'nha-may-gap-giay-v1';
+const CACHE_NAME = 'nha-may-gap-giay-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './icon-180.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {

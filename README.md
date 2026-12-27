@@ -1,22 +1,17 @@
-# Nhà Máy Gấp Giấy — Dành cho Minh Khôi
+# Nhà Máy Gấp Giấy — Minh Khôi (v2)
 
-Game gấp giấy và đục lỗ đối xứng sáng tạo, tối ưu cho **iPhone & iPad** (Safari + PWA chơi offline).
+Game gấp giấy và đục lỗ đối xứng sáng tạo dành riêng cho **Minh Khôi**, tối ưu cho **iPhone & iPad** (Safari + PWA chơi offline).
 
-## Cấu trúc thư mục
-- `index.html` — Toàn bộ game (HTML5 Canvas + CSS + Web Audio API)
+## Danh sách file cần upload lên GitHub
+- `index.html` — Toàn bộ game v2 (tối ưu 60fps bằng cache layer, giọng đọc tiếng Việt `speechSynthesis`, 8 thử thách, lưu công thức JSON, xuất thiệp PNG)
 - `manifest.json` — Cấu hình Thêm vào Màn hình chính (PWA)
-- `sw.js` — Service Worker lưu offline sau lần mở đầu tiên
-- `icon.svg` — Icon ứng dụng
+- `sw.js` — Service Worker v2 lưu offline sau lần mở đầu tiên
+- `icon.svg`, `icon-180.png`, `icon-512.png` — Bộ icon sắc nét chuẩn iOS & Android
 
-## Đưa lên GitHub Pages (miễn phí, có HTTPS)
-1. Tạo một repository mới trên GitHub (ví dụ: `nha-may-gap-giay`, chọn **Public**).
-2. Chọn **Add file → Upload files**, kéo thả cả 4 file (`index.html`, `manifest.json`, `sw.js`, `icon.svg`) rồi bấm **Commit changes**.
-3. Vào **Settings → Pages**:
-   - **Source:** Deploy from a branch
-   - **Branch:** `main` / `(root)` → bấm **Save**.
-4. Đợi ~1 phút, GitHub cấp link: `https://<ten-tai-khoan>.github.io/nha-may-gap-giay/`.
-
-## Cài lên iPhone / iPad cho Minh Khôi
-1. Mở link trên bằng **Safari**.
-2. Bấm nút **Chia sẻ (↑)** → chọn **Thêm vào Màn hình chính (Add to Home Screen)**.
-3. Từ lần sau, Minh Khôi bấm thẳng icon ngoài màn hình là chơi toàn màn hình cả khi không có Wi-Fi/4G!
+## Tính năng mới ở bản v2
+- **Giọng đọc cổ vũ tiếng Việt (nút `🗣️`):** Đọc *"Minh Khôi..."* khi gấp giấy, bấm lỗ, mở hoa văn và đạt sao. *(Nhớ tắt nút gạt Im lặng bên hông iPhone/iPad và tăng âm lượng!)*
+- **Cache giấy thông minh (60fps, mát máy):** Chỉ vẽ lại mặt giấy khi có thay đổi màu, kiểu gấp hoặc lỗ đục.
+- **Sổ sưu tập siêu nhẹ:** Lưu công thức JSON (lên tới 100 tác phẩm), bấm **Sửa** để đổi màu / đục thêm lỗ từ mẫu cũ.
+- **Thiệp ảnh chia sẻ:** Bấm **Thiệp** để xuất ảnh PNG có khung pastel + dòng chữ *"Tác phẩm của Minh Khôi"* gửi qua Zalo.
+- **8 mẫu thử thách + Huy hiệu sao:** Lưu số sao cao nhất của từng mẫu và khoanh tròn gợi ý chỗ còn thiếu nếu chưa đủ 3 sao.
+- **Hướng dẫn 3 bước lần đầu:** Minh họa trực quan **Gấp → Đục → Mở** và mở khóa âm thanh/giọng nói ngay lần chạm đầu tiên.

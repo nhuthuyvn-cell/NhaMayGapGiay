@@ -1,7 +1,7 @@
 {
-  "name": "Nhà Máy Gấp Giấy",
+  "name": "Nhà Máy Gấp Giấy — Minh Khôi",
   "short_name": "Gấp Giấy",
-  "description": "Game gấp giấy và đục lỗ đối xứng sáng tạo cho bé 5–9 tuổi trên iPhone và iPad.",
+  "description": "Game gấp giấy và đục lỗ đối xứng sáng tạo có giọng đọc cổ vũ dành cho Minh Khôi trên iPhone và iPad.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,10 +11,22 @@
   "lang": "vi",
   "icons": [
     {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
