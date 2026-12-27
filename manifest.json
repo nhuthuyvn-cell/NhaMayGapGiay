@@ -1,0 +1,20 @@
+{
+  "name": "Nhà Máy Gấp Giấy",
+  "short_name": "Gấp Giấy",
+  "description": "Game gấp giấy và đục lỗ đối xứng sáng tạo cho bé 5–9 tuổi trên iPhone và iPad.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7ed",
+  "theme_color": "#ff7a59",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

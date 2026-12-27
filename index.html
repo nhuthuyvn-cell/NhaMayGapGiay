@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Gấp Giấy" />
+  <meta name="theme-color" content="#ff7a59" />
+  <title>Nhà Máy Gấp Giấy</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --bg-1: #fff7ed;
+      --bg-2: #fef3c7;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(251, 146, 60, 0.22);
+      --text: #3b2f2f;
+      --muted: #7c6a64;
+      --accent: #ff6b4a;
+      --accent-dark: #e25335;
+      --sky: #0ea5e9;
+      --mint: #10b981;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 10px 28px rgba(120, 72, 40, 0.14);
+      --shadow-sm: 0 4px 12px rgba(120, 72, 40, 0.12);
+      --radius: 20px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0 14%, transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(224, 242, 254, 0.7) 0 16%, transparent 40%),
+        radial-gradient(#e7d4bf 1.2px, transparent 1.2px) 0 0 / 22px 22px,
+        linear-gradient(155deg, var(--bg-1), #ffedd5 55%, #e0f2fe 100%);
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .app {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: calc(8px + var(--safe-top)) calc(10px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(10px + var(--safe-left));
+      gap: 8px;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--card);
+      border: 1.5px solid var(--card-border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fb7185, #fb923c);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      box-shadow: 0 3px 8px rgba(244, 63, 94, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-switch {
+      display: flex;
+      background: #f5ebe0;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--accent-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff7ed;
+      border: 1.5px solid #fed7aa;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: transform 0.12s ease, background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn.muted {
+      opacity: 0.55;
+      filter: grayscale(0.7);
+    }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* STAGE */
+    .stage-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.45);
+      border: 2px dashed rgba(217, 119, 6, 0.22);
+      border-radius: 26px;
+      overflow: hidden;
+    }
+
+    canvas#paperCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    /* STEP PILL */
+    .step-banner {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(251, 146, 60, 0.3);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      pointer-events: none;
+      max-width: calc(100% - 24px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 4;
+    }
+
+    .step-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* CHALLENGE PREVIEW CARD */
+    .challenge-badge {
+      position: absolute;
+      top: 52px;
+      right: 10px;
+      width: 96px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      z-index: 4;
+    }
+
+    .challenge-badge.hidden {
+      display: none;
+    }
+
+    .challenge-badge canvas {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      background: #fffbeb;
+    }
+
+    .challenge-badge-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #b45309;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    /* SCORE BANNER */
+    .result-overlay {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #fde68a;
+      border-radius: 22px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow);
+      z-index: 5;
+      max-width: calc(100% - 24px);
+    }
+
+    .result-overlay.hidden {
+      display: none;
+    }
+
+    .stars-row {
+      font-size: 28px;
+      letter-spacing: 4px;
+      line-height: 1;
+    }
+
+    .result-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+    }
+
+    /* HINT TOGGLE FLOAT */
+    .hint-float {
+      position: absolute;
+      top: 52px;
+      left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #bae6fd;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+      z-index: 4;
+      min-height: 36px;
+    }
+
+    .hint-float.hidden {
+      display: none;
+    }
+
+    .hint-float.active {
+      background: #0ea5e9;
+      color: #fff;
+      border-color: #0284c7;
+    }
+
+    /* CONTROL DOCK */
+    .controls {
+      background: var(--card);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .ctrl-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ctrl-section.hidden {
+      display: none;
+    }
+
+    .ctrl-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 0 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fold-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .fold-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: 16px;
+      background: #fff7ed;
+      border: 2px solid #fed7aa;
+      font-size: 13px;
+      font-weight: 800;
+      min-height: 68px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .fold-btn.active {
+      background: #ffedd5;
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      box-shadow: 0 4px 10px rgba(255, 107, 74, 0.2);
+    }
+
+    .fold-btn:active {
+      transform: scale(0.95);
+    }
+
+    .fold-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .shape-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .shape-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 54px;
+      border-radius: 14px;
+      background: #fff7ed;
+      border: 2px solid #fed7aa;
+      font-size: 20px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .shape-btn span {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .shape-btn.active {
+      background: #e0f2fe;
+      border-color: var(--sky);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.22);
+    }
+
+    .shape-btn.active span {
+      color: #0369a1;
+    }
+
+    .toolbar-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px;
+      scrollbar-width: none;
+    }
+    .color-row::-webkit-scrollbar { display: none; }
+
+    .color-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .color-dot.active {
+      transform: scale(1.16);
+      outline: 2.5px solid var(--text);
+      outline-offset: 1px;
+    }
+
+    .size-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      background: #f5ebe0;
+      padding: 3px;
+      border-radius: 999px;
+    }
+
+    .size-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .size-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .challenge-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .challenge-strip::-webkit-scrollbar { display: none; }
+
+    .chal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+
+    .chal-pill.active {
+      background: #f59e0b;
+      color: #fff;
+      border-color: #d97706;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7a59, #f43f5e);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(244, 63, 94, 0.28);
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-soft {
+      background: #f5ebe0;
+      color: var(--text);
+      flex: 0 0 auto;
+      min-width: 52px;
+    }
+
+    .btn-sky {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.24);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 47, 47, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      background: #fffdf9;
+      border-radius: 26px;
+      border: 2px solid #fed7aa;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1.5px solid #ffedd5;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 10px;
+    }
+
+    .gallery-card {
+      background: #fff;
+      border: 1.5px solid #fed7aa;
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff7ed;
+    }
+
+    .gallery-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .gallery-actions {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .gallery-actions button {
+      flex: 1;
+      padding: 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #f5ebe0;
+    }
+
+    .gallery-actions .del {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .help-step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #fff7ed;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      top: calc(64px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: #3b2f2f;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* IPAD / LANDSCAPE SIDE PANEL */
+    @media (min-width: 760px) and (orientation: landscape) {
+      .workspace {
+        flex-direction: row;
+        gap: 12px;
+      }
+
+      .controls {
+        width: 318px;
+        justify-content: flex-start;
+        overflow-y: auto;
+        padding: 14px;
+        gap: 12px;
+      }
+
+      .challenge-badge {
+        width: 118px;
+        top: 14px;
+        right: 14px;
+      }
+
+      .challenge-badge canvas {
+        width: 96px;
+        height: 96px;
+      }
+
+      .hint-float {
+        top: 14px;
+        left: 14px;
+      }
+
+      .brand-title {
+        font-size: 17px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .brand-title {
+        display: none;
+      }
+      .mode-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🧒</div>
+        <div class="brand-title">Xưởng Gấp Giấy · Minh Khôi</div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Chế độ chơi">
+        <button class="mode-btn active" id="modeFreeBtn" role="tab" aria-selected="true">🎨 Sáng tạo</button>
+        <button class="mode-btn" id="modeChalBtn" role="tab" aria-selected="false">⭐ Thử thách</button>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="galleryBtn" title="Sổ sưu tập" aria-label="Sổ sưu tập">📘</button>
+        <button class="icon-btn" id="soundBtn" title="Âm thanh" aria-label="Bật/tắt âm thanh">🔊</button>
+        <button class="icon-btn" id="helpBtn" title="Cách chơi" aria-label="Cách chơi">❓</button>
+      </div>
+    </header>
+
+    <!-- Main Area -->
+    <main class="workspace">
+      <section class="stage-wrap" id="stageWrap">
+        <div class="step-banner" id="stepBanner">
+          <span class="step-dot" id="stepDot">1</span>
+          <span id="stepText">Minh Khôi chọn kiểu gấp rồi chạm gấp giấy nhé!</span>
+        </div>
+
+        <button class="hint-float hidden" id="hintBtn">💡 Bóng gợi ý</button>
+
+        <div class="challenge-badge hidden" id="challengeBadge">
+          <canvas id="previewCanvas" width="180" height="180"></canvas>
+          <div class="challenge-badge-label" id="challengeName">Đôi tim</div>
+        </div>
+
+        <canvas id="paperCanvas"></canvas>
+
+        <div class="result-overlay hidden" id="resultOverlay">
+          <div class="stars-row" id="starsRow">⭐⭐⭐</div>
+          <div class="result-text" id="resultText">Tuyệt vời! Bé làm giống mẫu quá!</div>
+        </div>
+      </section>
+
+      <!-- Control Panel -->
+      <aside class="controls">
+        <!-- Challenge Selector -->
+        <div class="ctrl-section hidden" id="challengeSection">
+          <div class="ctrl-label"><span>Chọn mẫu thử thách</span><span id="chalProgress"></span></div>
+          <div class="challenge-strip" id="challengeStrip"></div>
+        </div>
+
+        <!-- Step 1: Fold selection -->
+        <div class="ctrl-section" id="foldSection">
+          <div class="ctrl-label"><span>1. Chọn kiểu gấp</span><span id="foldStepInfo"></span></div>
+          <div class="fold-grid">
+            <button class="fold-btn" data-fold="fold2" id="btnFold2">
+              <span style="font-size:20px">📖</span>
+              <span>Gấp đôi</span>
+              <span class="fold-sub">2 phần</span>
+            </button>
+            <button class="fold-btn active" data-fold="fold4" id="btnFold4">
+              <span style="font-size:20px">🪟</span>
+              <span>Gấp tư</span>
+              <span class="fold-sub">4 phần</span>
+            </button>
+            <button class="fold-btn" data-fold="snowflake" id="btnFold8">
+              <span style="font-size:20px">❄️</span>
+              <span>Bông tuyết</span>
+              <span class="fold-sub">8 phần</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Punch tools -->
+        <div class="ctrl-section" id="punchSection">
+          <div class="ctrl-label"><span>2. Chọn khuôn bấm</span><span id="punchCountLabel">0 lỗ</span></div>
+          <div class="shape-row" id="shapeRow">
+            <button class="shape-btn active" data-shape="circle" title="Hình tròn">●<span>Tròn</span></button>
+            <button class="shape-btn" data-shape="heart" title="Hình tim">♥<span>Tim</span></button>
+            <button class="shape-btn" data-shape="star" title="Ngôi sao">★<span>Sao</span></button>
+            <button class="shape-btn" data-shape="triangle" title="Tam giác">▲<span>Tam giác</span></button>
+            <button class="shape-btn" data-shape="diamond" title="Hình thoi">◆<span>Thoi</span></button>
+          </div>
+
+          <div class="toolbar-mid">
+            <div class="color-row" id="colorRow" aria-label="Màu giấy"></div>
+            <div class="size-row" aria-label="Cỡ khuôn">
+              <button class="size-btn" data-size="0.11" title="Nhỏ" style="font-size:11px">•</button>
+              <button class="size-btn active" data-size="0.16" title="Vừa" style="font-size:16px">•</button>
+              <button class="size-btn" data-size="0.22" title="Lớn" style="font-size:22px">•</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-row" id="actionRowFold">
+          <button class="btn btn-primary" id="doFoldBtn">🤲 Gấp tiếp nếp 1</button>
+        </div>
+
+        <div class="action-row hidden" id="actionRowPunch">
+          <button class="btn btn-soft" id="undoBtn" disabled title="Hoàn tác">↩️</button>
+          <button class="btn btn-soft" id="clearBtn" title="Làm mới">🗑️</button>
+          <button class="btn btn-primary" id="openBtn">✨ Mở giấy!</button>
+        </div>
+
+        <div class="action-row hidden" id="actionRowOpen">
+          <button class="btn btn-soft" id="refoldBtn" title="Gấp lại đục tiếp">↩️ Đục tiếp</button>
+          <button class="btn btn-mint" id="saveBtn">💾 Lưu mẫu</button>
+          <button class="btn btn-sky" id="newBtn">🔄 Mới</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Gallery Modal -->
+  <div class="modal-backdrop hidden" id="galleryModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="galleryTitle">📘 Sổ sưu tập của Minh Khôi</div>
+        <button class="icon-btn" id="closeGalleryBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="galleryBody"></div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop hidden" id="helpModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="helpTitle">Cách chơi & Cài trên iPhone/iPad</div>
+        <button class="icon-btn" id="closeHelpBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-step"><span>1️⃣</span><div><strong>Gấp giấy:</strong> Chọn kiểu <em>Gấp đôi</em>, <em>Gấp tư</em> hoặc <em>Bông tuyết</em> rồi vuốt theo mũi tên hoặc bấm nút <strong>Gấp tiếp</strong>.</div></div>
+        <div class="help-step"><span>2️⃣</span><div><strong>Đục lỗ:</strong> Chọn khuôn tròn, tim, sao… rồi chạm vào tờ giấy (hoặc kéo để canh vị trí rồi thả tay).</div></div>
+        <div class="help-step"><span>3️⃣</span><div><strong>Mở giấy:</strong> Bấm <strong>Mở giấy!</strong> để xem hoa văn đối xứng kỳ diệu và lưu vào Sổ sưu tập.</div></div>
+        <div class="help-step"><span>📱</span><div><strong>Cài như app trên iOS:</strong> Mở bằng Safari → bấm nút <strong>Chia sẻ (↑)</strong> → chọn <strong>Thêm vào Màn hình chính</strong> để chơi toàn màn hình cả khi không có mạng!</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // 1. CONSTANTS & PRESETS
+      // ============================================================
+      const PAPER_COLORS = [
+        { id: 'coral',   name: 'Hồng san hô', a: '#fb7185', b: '#f97316', back: '#ffe4e6', stroke: '#e11d48' },
+        { id: 'sky',     name: 'Xanh trời',   a: '#38bdf8', b: '#6366f1', back: '#e0f2fe', stroke: '#0284c7' },
+        { id: 'mint',    name: 'Xanh bạc hà', a: '#34d399', b: '#06b6d4', back: '#d1fae5', stroke: '#059669' },
+        { id: 'sun',     name: 'Vàng nắng',   a: '#fbbf24', b: '#fb923c', back: '#fef3c7', stroke: '#d97706' },
+        { id: 'grape',   name: 'Tím kẹo',     a: '#c084fc', b: '#f472b6', back: '#f3e8ff', stroke: '#9333ea' },
+        { id: 'rainbow', name: 'Cầu vồng',    rainbow: true, back: '#fff7ed', stroke: '#ea580c' }
+      ];
+
+      const FOLD_SPECS = {
+        fold2:     { label: 'Gấp đôi',     steps: ['v'],           sym: 2 },
+        fold4:     { label: 'Gấp tư',      steps: ['v', 'h'],      sym: 4 },
+        snowflake: { label: 'Bông tuyết',  steps: ['v', 'h', 'd'], sym: 8 }
+      };
+
+      const SHAPE_NAMES = {
+        circle: 'Tròn',
+        heart: 'Tim',
+        star: 'Sao',
+        triangle: 'Tam giác',
+        diamond: 'Thoi'
+      };
+
+      const CHALLENGES = [
+        {
+          id: 'hearts',
+          name: 'Đôi tim',
+          icon: '💕',
+          foldMode: 'fold2',
+          colorId: 'coral',
+          punches: [
+            { x: 0.45, y: 0.28, shape: 'heart', r: 0.22 },
+            { x: 0.48, y: -0.36, shape: 'circle', r: 0.14 }
+          ]
+        },
+        {
+          id: 'fourstars',
+          name: 'Bốn sao',
+          icon: '⭐',
+          foldMode: 'fold4',
+          colorId: 'sky',
+          punches: [
+            { x: 0.46, y: 0.46, shape: 'star', r: 0.20 },
+            { x: 0.22, y: 0.22, shape: 'circle', r: 0.10 }
+          ]
+        },
+        {
+          id: 'pinwheel',
+          name: 'Chong chóng',
+          icon: '🌀',
+          foldMode: 'fold4',
+          colorId: 'sun',
+          punches: [
+            { x: 0.56, y: 0.28, shape: 'triangle', r: 0.18 },
+            { x: 0.28, y: 0.62, shape: 'diamond', r: 0.16 },
+            { x: 0.72, y: 0.72, shape: 'circle', r: 0.12 }
+          ]
+        },
+        {
+          id: 'flower8',
+          name: 'Hoa 8 cánh',
+          icon: '🌸',
+          foldMode: 'snowflake',
+          colorId: 'grape',
+          punches: [
+            { x: 0.58, y: 0.24, shape: 'heart', r: 0.14 },
+            { x: 0.34, y: 0.16, shape: 'circle', r: 0.09 }
+          ]
+        },
+        {
+          id: 'flake8',
+          name: 'Bông tuyết',
+          icon: '❄️',
+          foldMode: 'snowflake',
+          colorId: 'mint',
+          punches: [
+            { x: 0.72, y: 0.18, shape: 'diamond', r: 0.12 },
+            { x: 0.56, y: 0.38, shape: 'star', r: 0.10 },
+            { x: 0.36, y: 0.14, shape: 'circle', r: 0.08 }
+          ]
+        }
+      ];
+
+      const STORAGE_KEY = 'nha_may_gap_giay_gallery_v1';
+
+      // ============================================================
+      // 2. WEB AUDIO SYNTH (iOS-safe)
+      // ============================================================
+      const AudioFX = {
+        ctx: null,
+        muted: false,
+        ensure() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            this.ctx = new Ctx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+        toggle() {
+          this.muted = !this.muted;
+          if (!this.muted) this.playPunch();
+          return this.muted;
+        },
+        playFold() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const dur = 0.19;
+          const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / data.length) * Math.PI);
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1100, ctx.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(2200, ctx.currentTime + dur);
+          filter.Q.value = 1.6;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.22, ctx.currentTime + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+          src.connect(filter).connect(gain).connect(ctx.destination);
+          src.start();
+        },
+        playPunch() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const t = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, t);
+          osc.frequency.exponentialRampToValueAtTime(140, t + 0.055);
+          gain.gain.setValueAtTime(0.26, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.065);
+        },
+        playUndo() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const t = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, t);
+          osc.frequency.exponentialRampToValueAtTime(210, t + 0.12);
+          gain.gain.setValueAtTime(0.16, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.14);
+        },
+        playUnfold() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const t = ctx.currentTime + idx * 0.08;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.18, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.36);
+          });
+        },
+        playStars(count) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const chord = count === 3 ? [523.25, 659.25, 783.99, 1046.5] :
+                        count === 2 ? [440, 554.37, 659.25] : [392, 523.25];
+          chord.forEach((freq, i) => {
+            const t = ctx.currentTime + i * 0.06;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.15, t + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.48);
+          });
+        },
+        playBump() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const t = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, t);
+          osc.frequency.linearRampToValueAtTime(120, t + 0.09);
+          gain.gain.setValueAtTime(0.08, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.11);
+        }
+      };
+
+      // ============================================================
+      // 3. SYMMETRY GEOMETRY ENGINE (Exact vertex reflection)
+      // ============================================================
+      function getUnitShapeVertices(shape, r) {
+        const pts = [];
+        if (shape === 'circle') {
+          const n = 24;
+          for (let i = 0; i < n; i++) {
+            const a = (i / n) * Math.PI * 2;
+            pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+          }
+        } else if (shape === 'star') {
+          for (let i = 0; i < 10; i++) {
+            const a = Math.PI / 2 + (i * Math.PI) / 5;
+            const rad = i % 2 === 0 ? r : r * 0.45;
+            pts.push([Math.cos(a) * rad, Math.sin(a) * rad]);
+          }
+        } else if (shape === 'triangle') {
+          for (let i = 0; i < 3; i++) {
+            const a = Math.PI / 2 + (i * 2 * Math.PI) / 3;
+            pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+          }
+        } else if (shape === 'diamond') {
+          pts.push([0, r], [0.75 * r, 0], [0, -r], [-0.75 * r, 0]);
+        } else if (shape === 'heart') {
+          // Heart with tip pointing down (-y)
+          const n = 28;
+          for (let i = 0; i < n; i++) {
+            const t = (i / n) * Math.PI * 2;
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+            pts.push([(hx / 17) * r, ((hy + 2) / 17) * r]);
+          }
+        }
+        return pts;
+      }
+
+      function getSymTransforms(foldMode) {
+        if (foldMode === 'fold2') {
+          return [
+            { s: 1, t: 1, swap: false },
+            { s: -1, t: 1, swap: false }
+          ];
+        }
+        if (foldMode === 'fold4') {
+          return [
+            { s: 1, t: 1, swap: false },
+            { s: -1, t: 1, swap: false },
+            { s: 1, t: -1, swap: false },
+            { s: -1, t: -1, swap: false }
+          ];
+        }
+        // snowflake (8-way dihedral symmetry)
+        const list = [];
+        for (const s of [1, -1]) {
+          for (const t of [1, -1]) {
+            list.push({ s, t, swap: false });
+            list.push({ s, t, swap: true });
+          }
+        }
+        return list;
+      }
+
+      function applyTransform(x, y, tr) {
+        return tr.swap ? [tr.s * y, tr.t * x] : [tr.s * x, tr.t * y];
+      }
+
+      function minDistanceToFoldEdge(x, y, foldMode) {
+        if (foldMode === 'fold2') {
+          return Math.min(x, 1 - x, 1 - Math.abs(y));
+        }
+        if (foldMode === 'fold4') {
+          return Math.min(x, y, 1 - x, 1 - y);
+        }
+        // snowflake: 0 <= y <= x <= 1
+        return Math.min(y, 1 - x, (x - y) / Math.SQRT2);
+      }
+
+      function getRegionPolygon(foldLevel, foldMode) {
+        // foldLevel = 0: full square
+        if (foldLevel === 0) return [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+        if (foldLevel === 1) return [[0, -1], [1, -1], [1, 1], [0, 1]];
+        if (foldLevel === 2) return [[0, 0], [1, 0], [1, 1], [0, 1]];
+        // foldLevel === 3 (snowflake)
+        return [[0, 0], [1, 0], [1, 1]];
+      }
+
+      function clampToRegion(x, y, foldMode, margin) {
+        let cx = x;
+        let cy = y;
+        if (foldMode === 'fold2') {
+          cx = Math.max(margin, Math.min(1 - margin, cx));
+          cy = Math.max(-1 + margin, Math.min(1 - margin, cy));
+        } else if (foldMode === 'fold4') {
+          cx = Math.max(margin, Math.min(1 - margin, cx));
+          cy = Math.max(margin, Math.min(1 - margin, cy));
+        } else {
+          cx = Math.max(margin * 2, Math.min(1 - margin, cx));
+          cy = Math.max(margin, Math.min(1 - margin, cy));
+          const diagDist = (cx - cy) / Math.SQRT2;
+          if (diagDist < margin) {
+            const shift = (margin - diagDist) * Math.SQRT2 * 0.5;
+            cx += shift;
+            cy -= shift;
+          }
+          cx = Math.max(margin, Math.min(1 - margin, cx));
+          cy = Math.max(margin, Math.min(1 - margin, cy));
+        }
+        return [cx, cy];
+      }
+
+      function scoreChallenge(playerPunches, challenge) {
+        if (!playerPunches.length) return { stars: 0, ratio: 0 };
+        const foldMode = challenge.foldMode;
+        const trs = getSymTransforms(foldMode);
+
+        // Expand all holes on unfolded sheet
+        const pHoles = [];
+        playerPunches.forEach((p) => {
+          trs.forEach((tr) => {
+            const [hx, hy] = applyTransform(p.x, p.y, tr);
+            pHoles.push({ x: hx, y: hy, shape: p.shape, r: p.r });
+          });
+        });
+
+        const tHoles = [];
+        challenge.punches.forEach((p) => {
+          trs.forEach((tr) => {
+            const [hx, hy] = applyTransform(p.x, p.y, tr);
+            tHoles.push({ x: hx, y: hy, shape: p.shape, r: p.r });
+          });
+        });
+
+        // Build candidate pair scores and match greedily by highest score
+        const pairs = [];
+        for (let i = 0; i < tHoles.length; i++) {
+          for (let j = 0; j < pHoles.length; j++) {
+            const th = tHoles[i];
+            const ph = pHoles[j];
+            const d = Math.hypot(th.x - ph.x, th.y - ph.y);
+            const distScore = Math.max(0, 1 - d / (3 * th.r));
+            const shapeScore = th.shape === ph.shape ? 1 : 0;
+            const s = 0.7 * distScore + 0.3 * shapeScore;
+            if (s > 0.05) pairs.push({ i, j, s });
+          }
+        }
+        pairs.sort((a, b) => b.s - a.s);
+        const usedT = new Set();
+        const usedP = new Set();
+        let total = 0;
+        for (const pair of pairs) {
+          if (usedT.has(pair.i) || usedP.has(pair.j)) continue;
+          usedT.add(pair.i);
+          usedP.add(pair.j);
+          total += pair.s;
+        }
+        const denom = Math.max(tHoles.length, pHoles.length, 1);
+        const ratio = total / denom;
+        const stars = ratio >= 0.72 ? 3 : ratio >= 0.38 ? 2 : 1;
+        return { stars, ratio };
+      }
+
+      // ============================================================
+      // 4. STATE
+      // ============================================================
+      const state = {
+        playMode: 'free', // 'free' | 'challenge'
+        challengeIdx: 0,
+        foldMode: 'fold4',
+        foldLevel: 0, // 0..maxFold
+        phase: 'fold', // 'fold' | 'punch' | 'open'
+        colorId: 'coral',
+        shape: 'circle',
+        punchSize: 0.16,
+        punches: [],
+        showHint: true,
+        // Pointer / hover
+        pointer: { active: false, x: 0, y: 0, startX: 0, startY: 0, valid: false, clampedX: 0, clampedY: 0 },
+        // Animation
+        anim: null, // { type: 'fold'|'unfold', stepIdx, foldType, progress, startTime, duration }
+        sparkles: [],
+        // Canvas metrics
+        width: 0,
+        height: 0,
+        dpr: 1,
+        cx: 0,
+        cy: 0,
+        scale: 120, // CSS px per paper unit
+        regionBounds: { minX: -1, maxX: 1, minY: -1, maxY: 1 }
+      };
+
+      // Offscreen paper layer for crisp union punching via destination-out
+      const offPaper = document.createElement('canvas');
+      const offPaperCtx = offPaper.getContext('2d');
+      const OFF_SIZE = 720;
+      offPaper.width = OFF_SIZE;
+      offPaper.height = OFF_SIZE;
+
+      // ============================================================
+      // 5. DOM REFERENCES
+      // ============================================================
+      const el = {
+        stageWrap: document.getElementById('stageWrap'),
+        canvas: document.getElementById('paperCanvas'),
+        previewCanvas: document.getElementById('previewCanvas'),
+        stepDot: document.getElementById('stepDot'),
+        stepText: document.getElementById('stepText'),
+        modeFreeBtn: document.getElementById('modeFreeBtn'),
+        modeChalBtn: document.getElementById('modeChalBtn'),
+        galleryBtn: document.getElementById('galleryBtn'),
+        soundBtn: document.getElementById('soundBtn'),
+        helpBtn: document.getElementById('helpBtn'),
+        hintBtn: document.getElementById('hintBtn'),
+        challengeBadge: document.getElementById('challengeBadge'),
+        challengeName: document.getElementById('challengeName'),
+        challengeSection: document.getElementById('challengeSection'),
+        challengeStrip: document.getElementById('challengeStrip'),
+        chalProgress: document.getElementById('chalProgress'),
+        foldSection: document.getElementById('foldSection'),
+        foldStepInfo: document.getElementById('foldStepInfo'),
+        punchSection: document.getElementById('punchSection'),
+        punchCountLabel: document.getElementById('punchCountLabel'),
+        colorRow: document.getElementById('colorRow'),
+        resultOverlay: document.getElementById('resultOverlay'),
+        starsRow: document.getElementById('starsRow'),
+        resultText: document.getElementById('resultText'),
+        actionRowFold: document.getElementById('actionRowFold'),
+        actionRowPunch: document.getElementById('actionRowPunch'),
+        actionRowOpen: document.getElementById('actionRowOpen'),
+        doFoldBtn: document.getElementById('doFoldBtn'),
+        undoBtn: document.getElementById('undoBtn'),
+        clearBtn: document.getElementById('clearBtn'),
+        openBtn: document.getElementById('openBtn'),
+        refoldBtn: document.getElementById('refoldBtn'),
+        saveBtn: document.getElementById('saveBtn'),
+        newBtn: document.getElementById('newBtn'),
+        galleryModal: document.getElementById('galleryModal'),
+        galleryBody: document.getElementById('galleryBody'),
+        closeGalleryBtn: document.getElementById('closeGalleryBtn'),
+        helpModal: document.getElementById('helpModal'),
+        closeHelpBtn: document.getElementById('closeHelpBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      const ctx = el.canvas.getContext('2d');
+
+      // ============================================================
+      // 6. HELPERS & UI SYNC
+      // ============================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2100);
+      }
+
+      function getColorObj(id) {
+        return PAPER_COLORS.find((c) => c.id === id) || PAPER_COLORS[0];
+      }
+
+      function makePaperFill(targetCtx, x0, y0, x1, y1, colorObj) {
+        if (colorObj.rainbow) {
+          const g = targetCtx.createLinearGradient(x0, y0, x1, y1);
+          g.addColorStop(0, '#fb7185');
+          g.addColorStop(0.28, '#fbbf24');
+          g.addColorStop(0.55, '#34d399');
+          g.addColorStop(0.8, '#38bdf8');
+          g.addColorStop(1, '#c084fc');
+          return g;
+        }
+        const g = targetCtx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, colorObj.a);
+        g.addColorStop(1, colorObj.b);
+        return g;
+      }
+
+      function computeViewTransform() {
+        const w = state.width;
+        const h = state.height;
+        const topPad = 56;
+        const bottomPad = state.phase === 'open' && state.playMode === 'challenge' ? 88 : 22;
+        const sidePad = 24;
+        const availW = Math.max(120, w - sidePad * 2);
+        const availH = Math.max(120, h - topPad - bottomPad);
+
+        // When punching, zoom into active folded region so kids get big comfy targets!
+        let minX = -1, maxX = 1, minY = -1, maxY = 1;
+        if (state.phase === 'punch' && !state.anim) {
+          const poly = getRegionPolygon(state.foldLevel, state.foldMode);
+          minX = Math.min(...poly.map((p) => p[0]));
+          maxX = Math.max(...poly.map((p) => p[0]));
+          minY = Math.min(...poly.map((p) => p[1]));
+          maxY = Math.max(...poly.map((p) => p[1]));
+        }
+
+        const spanX = maxX - minX;
+        const spanY = maxY - minY;
+        const padFactor = state.phase === 'punch' && !state.anim ? 0.80 : 0.84;
+        const scale = Math.min((availW * padFactor) / spanX, (availH * padFactor) / spanY);
+
+        const midX = (minX + maxX) / 2;
+        const midY = (minY + maxY) / 2;
+        state.scale = scale;
+        state.cx = w / 2 - midX * scale;
+        state.cy = topPad + availH / 2 + midY * scale;
+        state.regionBounds = { minX, maxX, minY, maxY };
+      }
+
+      function resizeCanvas() {
+        const rect = el.stageWrap.getBoundingClientRect();
+        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        state.width = Math.max(100, rect.width);
+        state.height = Math.max(100, rect.height);
+        el.canvas.width = Math.round(state.width * state.dpr);
+        el.canvas.height = Math.round(state.height * state.dpr);
+        computeViewTransform();
+      }
+
+      function screenToPaper(sx, sy) {
+        return [
+          (sx - state.cx) / state.scale,
+          (state.cy - sy) / state.scale
+        ];
+      }
+
+      function paperToScreen(px, py) {
+        return [
+          state.cx + px * state.scale,
+          state.cy - py * state.scale
+        ];
+      }
+
+      function tracePaperPolygon(targetCtx, poly, toPx) {
+        targetCtx.beginPath();
+        poly.forEach(([x, y], i) => {
+          const [sx, sy] = toPx(x, y);
+          if (i === 0) targetCtx.moveTo(sx, sy);
+          else targetCtx.lineTo(sx, sy);
+        });
+        targetCtx.closePath();
+      }
+
+      function renderOffscreenUnfolded(punches, foldMode, colorId) {
+        const s = OFF_SIZE / 2; // 1 paper unit in offscreen px
+        const toOff = (px, py) => [OFF_SIZE / 2 + px * s, OFF_SIZE / 2 - py * s];
+        const colorObj = getColorObj(colorId);
+
+        offPaperCtx.clearRect(0, 0, OFF_SIZE, OFF_SIZE);
+        offPaperCtx.save();
+        offPaperCtx.globalCompositeOperation = 'source-over';
+        offPaperCtx.fillStyle = makePaperFill(offPaperCtx, 0, 0, OFF_SIZE, OFF_SIZE, colorObj);
+        offPaperCtx.fillRect(0, 0, OFF_SIZE, OFF_SIZE);
+
+        // Subtle paper grain / sheen
+        offPaperCtx.fillStyle = 'rgba(255,255,255,0.12)';
+        offPaperCtx.beginPath();
+        offPaperCtx.arc(OFF_SIZE * 0.2, OFF_SIZE * 0.18, OFF_SIZE * 0.45, 0, Math.PI * 2);
+        offPaperCtx.fill();
+
+        // Punch symmetric holes with destination-out (union automatically!)
+        offPaperCtx.globalCompositeOperation = 'destination-out';
+        const trs = getSymTransforms(foldMode);
+        punches.forEach((p) => {
+          const verts = getUnitShapeVertices(p.shape, p.r);
+          trs.forEach((tr) => {
+            offPaperCtx.beginPath();
+            verts.forEach(([u, v], i) => {
+              const [wx, wy] = applyTransform(p.x + u, p.y + v, tr);
+              const [ox, oy] = toOff(wx, wy);
+              if (i === 0) offPaperCtx.moveTo(ox, oy);
+              else offPaperCtx.lineTo(ox, oy);
+            });
+            offPaperCtx.closePath();
+            offPaperCtx.fill();
+          });
+        });
+        offPaperCtx.restore();
+      }
+
+      function drawChallengePreview() {
+        const chal = CHALLENGES[state.challengeIdx];
+        const pc = el.previewCanvas;
+        const pctx = pc.getContext('2d');
+        const W = pc.width;
+        pctx.clearRect(0, 0, W, W);
+
+        renderOffscreenUnfolded(chal.punches, chal.foldMode, chal.colorId);
+        const pad = 16;
+        pctx.save();
+        pctx.shadowColor = 'rgba(120,72,40,0.22)';
+        pctx.shadowBlur = 10;
+        pctx.shadowOffsetY = 4;
+        pctx.drawImage(offPaper, pad, pad, W - pad * 2, W - pad * 2);
+        pctx.restore();
+      }
+
+      function spawnSparkles(count = 28) {
+        const colors = ['#fbbf24', '#fb7185', '#38bdf8', '#34d399', '#c084fc', '#fff'];
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 2.2 + Math.random() * 5.2;
+          state.sparkles.push({
+            x: state.width / 2,
+            y: state.height / 2,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 1.5,
+            size: 4 + Math.random() * 6,
+            color: colors[i % colors.length],
+            life: 1,
+            decay: 0.014 + Math.random() * 0.014,
+            rot: Math.random() * Math.PI
+          });
+        }
+      }
+
+      // ============================================================
+      // 7. RENDERING
+      // ============================================================
+      function drawCreaseLines(targetCtx, foldMode, toPx, maxLevel) {
+        targetCtx.save();
+        targetCtx.strokeStyle = 'rgba(255,255,255,0.52)';
+        targetCtx.lineWidth = 2;
+        targetCtx.setLineDash([8, 8]);
+        const lines = [];
+        if (maxLevel >= 1) lines.push([[0, -1], [0, 1]]);
+        if (maxLevel >= 2) lines.push([[-1, 0], [1, 0]]);
+        if (maxLevel >= 3) {
+          lines.push([[-1, -1], [1, 1]]);
+          lines.push([[-1, 1], [1, -1]]);
+        }
+        lines.forEach(([p1, p2]) => {
+          const [x1, y1] = toPx(p1[0], p1[1]);
+          const [x2, y2] = toPx(p2[0], p2[1]);
+          targetCtx.beginPath();
+          targetCtx.moveTo(x1, y1);
+          targetCtx.lineTo(x2, y2);
+          targetCtx.stroke();
+        });
+        targetCtx.restore();
+      }
+
+      function drawNextFoldCue(targetCtx, foldType, foldLevel) {
+        targetCtx.save();
+        let x1, y1, x2, y2, ax1, ay1, ax2, ay2;
+        if (foldType === 'v') {
+          [x1, y1] = paperToScreen(0, -1);
+          [x2, y2] = paperToScreen(0, 1);
+          [ax1, ay1] = paperToScreen(-0.55, 0);
+          [ax2, ay2] = paperToScreen(0.55, 0);
+        } else if (foldType === 'h') {
+          [x1, y1] = paperToScreen(0, 0);
+          [x2, y2] = paperToScreen(1, 0);
+          [ax1, ay1] = paperToScreen(0.5, -0.52);
+          [ax2, ay2] = paperToScreen(0.5, 0.52);
+        } else {
+          [x1, y1] = paperToScreen(0, 0);
+          [x2, y2] = paperToScreen(1, 1);
+          [ax1, ay1] = paperToScreen(0.28, 0.72);
+          [ax2, ay2] = paperToScreen(0.72, 0.28);
+        }
+
+        // Dashed crease line
+        targetCtx.strokeStyle = '#ffffff';
+        targetCtx.lineWidth = 3.5;
+        targetCtx.setLineDash([10, 9]);
+        targetCtx.beginPath();
+        targetCtx.moveTo(x1, y1);
+        targetCtx.lineTo(x2, y2);
+        targetCtx.stroke();
+        targetCtx.setLineDash([]);
+
+        // Animated swipe arrow
+        const pulse = (Math.sin(performance.now() * 0.005) + 1) / 2;
+        const curX = ax1 + (ax2 - ax1) * (0.15 + pulse * 0.7);
+        const curY = ay1 + (ay2 - ay1) * (0.15 + pulse * 0.7);
+
+        targetCtx.strokeStyle = 'rgba(255,255,255,0.92)';
+        targetCtx.lineWidth = 5;
+        targetCtx.lineCap = 'round';
+        targetCtx.beginPath();
+        targetCtx.moveTo(ax1, ay1);
+        targetCtx.lineTo(ax2, ay2);
+        targetCtx.stroke();
+
+        // Arrowhead
+        const ang = Math.atan2(ay2 - ay1, ax2 - ax1);
+        targetCtx.fillStyle = '#ffffff';
+        targetCtx.beginPath();
+        targetCtx.moveTo(ax2, ay2);
+        targetCtx.lineTo(ax2 - 16 * Math.cos(ang - 0.5), ay2 - 16 * Math.sin(ang - 0.5));
+        targetCtx.lineTo(ax2 - 16 * Math.cos(ang + 0.5), ay2 - 16 * Math.sin(ang + 0.5));
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        // Moving finger dot
+        targetCtx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+        targetCtx.shadowColor = 'rgba(0,0,0,0.22)';
+        targetCtx.shadowBlur = 8;
+        targetCtx.beginPath();
+        targetCtx.arc(curX, curY, 12, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.restore();
+      }
+
+      function drawFoldFlapAnimation(anim) {
+        const { foldType, progress, type } = anim;
+        // t goes 0 (open) -> 1 (folded)
+        const raw = type === 'fold' ? progress : 1 - progress;
+        const eased = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+        const cosA = Math.cos(eased * Math.PI); // 1 -> -1
+        const colorObj = getColorObj(state.colorId);
+
+        let keepPoly, flapPoly;
+        if (foldType === 'v') {
+          keepPoly = [[0, -1], [1, -1], [1, 1], [0, 1]];
+          flapPoly = [[-1, -1], [0, -1], [0, 1], [-1, 1]];
+        } else if (foldType === 'h') {
+          keepPoly = [[0, 0], [1, 0], [1, 1], [0, 1]];
+          flapPoly = [[0, -1], [1, -1], [1, 0], [0, 0]];
+        } else {
+          keepPoly = [[0, 0], [1, 0], [1, 1]];
+          flapPoly = [[0, 0], [1, 1], [0, 1]];
+        }
+
+        const isUnfold = type === 'unfold';
+        if (isUnfold) {
+          renderOffscreenUnfolded(state.punches, state.foldMode, state.colorId);
+        }
+
+        const drawFace = (poly, useClippedOffscreen, isBack) => {
+          ctx.save();
+          tracePaperPolygon(ctx, poly, paperToScreen);
+          ctx.shadowColor = 'rgba(100, 60, 30, 0.22)';
+          ctx.shadowBlur = 18;
+          ctx.shadowOffsetY = 8;
+          if (useClippedOffscreen) {
+            ctx.clip();
+            const [lx, ty] = paperToScreen(-1, 1);
+            const sz = 2 * state.scale;
+            ctx.drawImage(offPaper, lx, ty, sz, sz);
+          } else {
+            const [lx, ty] = paperToScreen(-1, 1);
+            const [rx, by] = paperToScreen(1, -1);
+            ctx.fillStyle = isBack ? colorObj.back : makePaperFill(ctx, lx, ty, rx, by, colorObj);
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+            ctx.stroke();
+          }
+          ctx.restore();
+        };
+
+        // Base stationary half
+        drawFace(keepPoly, isUnfold, false);
+
+        // Moving flap scaled perpendicular to crease
+        const mapFlap = ([x, y]) => {
+          if (foldType === 'v') {
+            return paperToScreen(x * cosA, y);
+          }
+          if (foldType === 'h') {
+            return paperToScreen(x, y * cosA);
+          }
+          // Reflect across line y = x
+          const avg = (x + y) / 2;
+          const diff = (x - y) / 2;
+          const nx = avg + diff * cosA;
+          const ny = avg - diff * cosA;
+          return paperToScreen(nx, ny);
+        };
+
+        ctx.save();
+        ctx.beginPath();
+        flapPoly.forEach(([x, y], i) => {
+          const [sx, sy] = mapFlap([x, y]);
+          if (i === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        });
+        ctx.closePath();
+
+        const [lx, ty] = paperToScreen(-1, 1);
+        const [rx, by] = paperToScreen(1, -1);
+        const showBack = cosA < 0;
+        ctx.fillStyle = showBack ? colorObj.back : makePaperFill(ctx, lx, ty, rx, by, colorObj);
+        ctx.shadowColor = 'rgba(80, 40, 20, 0.25)';
+        ctx.shadowBlur = 16;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.stroke();
+        ctx.restore();
+
+        // Subtle shade on crease
+        ctx.save();
+        ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+        ctx.lineWidth = 2;
+        const cPts = foldType === 'v' ? [[0, -1], [0, 1]] :
+                     foldType === 'h' ? [[0, 0], [1, 0]] : [[0, 0], [1, 1]];
+        const [a, b] = [paperToScreen(cPts[0][0], cPts[0][1]), paperToScreen(cPts[1][0], cPts[1][1])];
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawHintOutlines() {
+        if (state.playMode !== 'challenge' || !state.showHint || state.phase !== 'punch') return;
+        const chal = CHALLENGES[state.challengeIdx];
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([6, 5]);
+        chal.punches.forEach((p) => {
+          const verts = getUnitShapeVertices(p.shape, p.r);
+          ctx.beginPath();
+          verts.forEach(([u, v], i) => {
+            const [sx, sy] = paperToScreen(p.x + u, p.y + v);
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          });
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      function drawGhostPunch() {
+        if (state.phase !== 'punch' || !state.pointer.active || state.anim) return;
+        const r = getEffectiveRadius(state.punchSize);
+        const gx = state.pointer.valid ? state.pointer.clampedX : state.pointer.x;
+        const gy = state.pointer.valid ? state.pointer.clampedY : state.pointer.y;
+        const verts = getUnitShapeVertices(state.shape, r);
+
+        ctx.save();
+        ctx.beginPath();
+        verts.forEach(([u, v], i) => {
+          const [sx, sy] = paperToScreen(gx + u, gy + v);
+          if (i === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        });
+        ctx.closePath();
+        ctx.fillStyle = state.pointer.valid ? 'rgba(255,255,255,0.65)' : 'rgba(239,68,68,0.45)';
+        ctx.strokeStyle = state.pointer.valid ? '#0ea5e9' : '#ef4444';
+        ctx.lineWidth = 3;
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderFrame() {
+        ctx.save();
+        ctx.scale(state.dpr, state.dpr);
+        ctx.clearRect(0, 0, state.width, state.height);
+
+        const colorObj = getColorObj(state.colorId);
+
+        if (state.anim) {
+          drawFoldFlapAnimation(state.anim);
+        } else if (state.phase === 'fold') {
+          const poly = getRegionPolygon(state.foldLevel, state.foldMode);
+          ctx.save();
+          tracePaperPolygon(ctx, poly, paperToScreen);
+          const [lx, ty] = paperToScreen(-1, 1);
+          const [rx, by] = paperToScreen(1, -1);
+          ctx.shadowColor = 'rgba(100, 60, 30, 0.22)';
+          ctx.shadowBlur = 22;
+          ctx.shadowOffsetY = 10;
+          ctx.fillStyle = makePaperFill(ctx, lx, ty, rx, by, colorObj);
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+          ctx.stroke();
+          ctx.restore();
+
+          const steps = FOLD_SPECS[state.foldMode].steps;
+          if (state.foldLevel < steps.length) {
+            drawNextFoldCue(ctx, steps[state.foldLevel], state.foldLevel);
+          }
+        } else if (state.phase === 'punch') {
+          const poly = getRegionPolygon(state.foldLevel, state.foldMode);
+          renderOffscreenUnfolded(state.punches, state.foldMode, state.colorId);
+
+          ctx.save();
+          tracePaperPolygon(ctx, poly, paperToScreen);
+          ctx.shadowColor = 'rgba(100, 60, 30, 0.24)';
+          ctx.shadowBlur = 24;
+          ctx.shadowOffsetY = 10;
+          ctx.fillStyle = 'rgba(0,0,0,0.01)';
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          tracePaperPolygon(ctx, poly, paperToScreen);
+          ctx.clip();
+          const [lx, ty] = paperToScreen(-1, 1);
+          const sz = 2 * state.scale;
+          ctx.drawImage(offPaper, lx, ty, sz, sz);
+          ctx.restore();
+
+          // Thick stacked paper border cue
+          ctx.save();
+          tracePaperPolygon(ctx, poly, paperToScreen);
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+          ctx.stroke();
+          ctx.restore();
+
+          drawHintOutlines();
+          drawGhostPunch();
+        } else if (state.phase === 'open') {
+          renderOffscreenUnfolded(state.punches, state.foldMode, state.colorId);
+          const [lx, ty] = paperToScreen(-1, 1);
+          const sz = 2 * state.scale;
+          ctx.save();
+          ctx.shadowColor = 'rgba(100, 60, 30, 0.24)';
+          ctx.shadowBlur = 26;
+          ctx.shadowOffsetY = 12;
+          ctx.drawImage(offPaper, lx, ty, sz, sz);
+          ctx.restore();
+
+          drawCreaseLines(ctx, state.foldMode, paperToScreen, FOLD_SPECS[state.foldMode].steps.length);
+        }
+
+        // Sparkles
+        if (state.sparkles.length) {
+          for (let i = state.sparkles.length - 1; i >= 0; i--) {
+            const sp = state.sparkles[i];
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.vy += 0.12;
+            sp.life -= sp.decay;
+            sp.rot += 0.08;
+            if (sp.life <= 0) {
+              state.sparkles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, sp.life);
+            ctx.translate(sp.x, sp.y);
+            ctx.rotate(sp.rot);
+            ctx.fillStyle = sp.color;
+            ctx.fillRect(-sp.size / 2, -sp.size / 2, sp.size, sp.size);
+            ctx.restore();
+          }
+        }
+
+        ctx.restore();
+      }
+
+      // ============================================================
+      // 8. ANIMATION LOOP
+      // ============================================================
+      function tick(now) {
+        if (state.anim) {
+          const elapsed = now - state.anim.startTime;
+          state.anim.progress = Math.min(1, elapsed / state.anim.duration);
+          if (state.anim.progress >= 1) {
+            const finished = state.anim;
+            state.anim = null;
+            if (finished.type === 'fold') {
+              state.foldLevel += 1;
+              const maxSteps = FOLD_SPECS[state.foldMode].steps.length;
+              if (state.foldLevel >= maxSteps) {
+                state.phase = 'punch';
+                showToast(`Minh Khôi gấp xong rồi! Giờ đục lỗ nhé!`);
+              } else {
+                showToast(`Minh Khôi vừa gấp xong nếp ${state.foldLevel}/${maxSteps}!`);
+              }
+              computeViewTransform();
+              updateUI();
+            } else if (finished.type === 'unfold') {
+              if (finished.stepIdx > 0) {
+                // Chain next unfold step
+                const prevIdx = finished.stepIdx - 1;
+                const steps = FOLD_SPECS[state.foldMode].steps;
+                AudioFX.playFold();
+                state.anim = {
+                  type: 'unfold',
+                  stepIdx: prevIdx,
+                  foldType: steps[prevIdx],
+                  progress: 0,
+                  startTime: now,
+                  duration: 280
+                };
+              } else {
+                state.foldLevel = 0;
+                state.phase = 'open';
+                computeViewTransform();
+                spawnSparkles(34);
+                AudioFX.playUnfold();
+                if (state.playMode !== 'challenge') {
+                  showToast(`Minh Khôi mở ra hoa văn ${FOLD_SPECS[state.foldMode].sym} phần siêu đẹp!`);
+                }
+                evaluateAndShowResult();
+                updateUI();
+              }
+            }
+          }
+        }
+        renderFrame();
+        requestAnimationFrame(tick);
+      }
+
+      // ============================================================
+      // 9. INTERACTIONS & LOGIC
+      // ============================================================
+      function getEffectiveRadius(baseR) {
+        return Math.max(baseR, 12 / Math.max(state.scale, 1));
+      }
+
+      function evaluatePunchPos(px, py) {
+        const r = getEffectiveRadius(state.punchSize);
+        const pad = 2 / Math.max(state.scale, 1);
+        const need = r + pad;
+        const d = minDistanceToFoldEdge(px, py, state.foldMode);
+        if (d >= need) {
+          return { valid: true, x: px, y: py };
+        }
+        const [cx, cy] = clampToRegion(px, py, state.foldMode, need);
+        const driftPx = Math.hypot(cx - px, cy - py) * state.scale;
+        if (driftPx <= 22 && minDistanceToFoldEdge(cx, cy, state.foldMode) >= need * 0.96) {
+          return { valid: true, x: cx, y: cy };
+        }
+        return { valid: false, x: px, y: py };
+      }
+
+      function triggerFoldStep() {
+        if (state.anim || state.phase !== 'fold') return;
+        const steps = FOLD_SPECS[state.foldMode].steps;
+        if (state.foldLevel >= steps.length) return;
+        AudioFX.playFold();
+        state.anim = {
+          type: 'fold',
+          stepIdx: state.foldLevel,
+          foldType: steps[state.foldLevel],
+          progress: 0,
+          startTime: performance.now(),
+          duration: 320
+        };
+      }
+
+      function triggerUnfold() {
+        if (state.anim || state.phase !== 'punch') return;
+        const steps = FOLD_SPECS[state.foldMode].steps;
+        const lastIdx = steps.length - 1;
+        state.foldLevel = steps.length;
+        computeViewTransform(); // zoom back out to full square for reveal
+        AudioFX.playFold();
+        state.anim = {
+          type: 'unfold',
+          stepIdx: lastIdx,
+          foldType: steps[lastIdx],
+          progress: 0,
+          startTime: performance.now(),
+          duration: 300
+        };
+      }
+
+      function evaluateAndShowResult() {
+        if (state.playMode !== 'challenge') {
+          el.resultOverlay.classList.add('hidden');
+          return;
+        }
+        const chal = CHALLENGES[state.challengeIdx];
+        const { stars } = scoreChallenge(state.punches, chal);
+        el.starsRow.textContent = stars === 3 ? '⭐⭐⭐' : stars === 2 ? '⭐⭐☆' : stars === 1 ? '⭐☆☆' : '☆☆☆';
+        el.resultText.textContent =
+          stars === 3 ? 'Xuất sắc! Minh Khôi làm giống mẫu luôn!' :
+          stars === 2 ? 'Khéo tay lắm Minh Khôi ơi! Thử lại lấy 3 sao nhé!' :
+          stars === 1 ? 'Cố lên Minh Khôi ơi! Bấm gợi ý xem vị trí nhé!' :
+          'Minh Khôi chưa đục lỗ nào kìa!';
+        el.resultOverlay.classList.remove('hidden');
+        if (stars > 0) {
+          AudioFX.playStars(stars);
+          showToast(`Minh Khôi đạt ${stars} sao ở mẫu ${chal.name}!`);
+        }
+      }
+
+      function resetPaper(keepChallenge = true) {
+        state.anim = null;
+        state.punches = [];
+        state.foldLevel = 0;
+        state.phase = 'fold';
+        state.pointer.active = false;
+        el.resultOverlay.classList.add('hidden');
+        if (state.playMode === 'challenge' && keepChallenge) {
+          const chal = CHALLENGES[state.challengeIdx];
+          state.foldMode = chal.foldMode;
+          state.colorId = chal.colorId;
+          drawChallengePreview();
+        }
+        computeViewTransform();
+        updateUI();
+      }
+
+      function updateUI() {
+        const steps = FOLD_SPECS[state.foldMode].steps;
+        const maxSteps = steps.length;
+
+        // Mode tabs
+        el.modeFreeBtn.classList.toggle('active', state.playMode === 'free');
+        el.modeChalBtn.classList.toggle('active', state.playMode === 'challenge');
+        el.modeFreeBtn.setAttribute('aria-selected', state.playMode === 'free');
+        el.modeChalBtn.setAttribute('aria-selected', state.playMode === 'challenge');
+
+        // Challenge elements
+        const isChal = state.playMode === 'challenge';
+        el.challengeSection.classList.toggle('hidden', !isChal);
+        el.challengeBadge.classList.toggle('hidden', !isChal);
+        el.hintBtn.classList.toggle('hidden', !(isChal && state.phase === 'punch'));
+        el.hintBtn.classList.toggle('active', state.showHint);
+        if (isChal) {
+          const chal = CHALLENGES[state.challengeIdx];
+          el.challengeName.textContent = `${chal.icon} ${chal.name}`;
+          el.chalProgress.textContent = `${state.challengeIdx + 1}/${CHALLENGES.length}`;
+          document.querySelectorAll('.chal-pill').forEach((b, idx) => {
+            b.classList.toggle('active', idx === state.challengeIdx);
+          });
+        }
+
+        // Sections
+        el.foldSection.classList.toggle('hidden', state.phase !== 'fold');
+        el.punchSection.classList.toggle('hidden', state.phase !== 'punch');
+        el.actionRowFold.classList.toggle('hidden', state.phase !== 'fold');
+        el.actionRowPunch.classList.toggle('hidden', state.phase !== 'punch');
+        el.actionRowOpen.classList.toggle('hidden', state.phase !== 'open');
+
+        // Disable changing fold type mid-challenge
+        document.querySelectorAll('.fold-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.fold === state.foldMode);
+          btn.disabled = isChal;
+          btn.style.opacity = isChal && btn.dataset.fold !== state.foldMode ? '0.45' : '1';
+        });
+
+        // Color & shape active
+        document.querySelectorAll('.shape-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.shape === state.shape);
+        });
+        document.querySelectorAll('.color-dot').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.color === state.colorId);
+        });
+        document.querySelectorAll('.size-btn').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.size) === state.punchSize);
+        });
+
+        // Step banner & buttons
+        if (state.phase === 'fold') {
+          el.stepDot.textContent = '1';
+          el.stepText.textContent = isChal
+            ? `Minh Khôi gấp ${FOLD_SPECS[state.foldMode].label} (${state.foldLevel}/${maxSteps})`
+            : `Minh Khôi chạm/vuốt gấp nếp ${state.foldLevel + 1}/${maxSteps}`;
+          el.foldStepInfo.textContent = `${state.foldLevel}/${maxSteps}`;
+          el.doFoldBtn.textContent = `🤲 Gấp tiếp nếp ${state.foldLevel + 1}/${maxSteps}`;
+        } else if (state.phase === 'punch') {
+          el.stepDot.textContent = '2';
+          el.stepText.textContent = state.punches.length === 0
+            ? 'Minh Khôi chạm vào giấy để bấm lỗ nhé!'
+            : `Minh Khôi đã bấm ${state.punches.length} lỗ rồi!`;
+          el.punchCountLabel.textContent = `${state.punches.length} lỗ`;
+          el.undoBtn.disabled = state.punches.length === 0;
+          el.clearBtn.disabled = state.punches.length === 0;
+        } else {
+          el.stepDot.textContent = '3';
+          el.stepText.textContent = `Minh Khôi vừa mở hoa văn ${FOLD_SPECS[state.foldMode].sym} phần!`;
+        }
+      }
+
+      // ============================================================
+      // 10. POINTER EVENTS (iPhone & iPad smooth touch)
+      // ============================================================
+      function getCanvasPoint(e) {
+        const rect = el.canvas.getBoundingClientRect();
+        return [e.clientX - rect.left, e.clientY - rect.top];
+      }
+
+      el.canvas.addEventListener('pointerdown', (e) => {
+        AudioFX.ensure();
+        if (state.anim) return;
+        const [sx, sy] = getCanvasPoint(e);
+        const [px, py] = screenToPaper(sx, sy);
+        el.canvas.setPointerCapture(e.pointerId);
+
+        state.pointer.active = true;
+        state.pointer.startX = sx;
+        state.pointer.startY = sy;
+        state.pointer.x = px;
+        state.pointer.y = py;
+
+        if (state.phase === 'punch') {
+          const check = evaluatePunchPos(px, py);
+          state.pointer.valid = check.valid;
+          state.pointer.clampedX = check.x;
+          state.pointer.clampedY = check.y;
+        }
+      });
+
+      el.canvas.addEventListener('pointermove', (e) => {
+        if (!state.pointer.active || state.anim) return;
+        const [sx, sy] = getCanvasPoint(e);
+        const [px, py] = screenToPaper(sx, sy);
+        state.pointer.x = px;
+        state.pointer.y = py;
+
+        if (state.phase === 'punch') {
+          const check = evaluatePunchPos(px, py);
+          state.pointer.valid = check.valid;
+          state.pointer.clampedX = check.x;
+          state.pointer.clampedY = check.y;
+        }
+      });
+
+      el.canvas.addEventListener('pointerup', (e) => {
+        if (!state.pointer.active) return;
+        const [sx, sy] = getCanvasPoint(e);
+        const dx = sx - state.pointer.startX;
+        const dy = sy - state.pointer.startY;
+        const dist = Math.hypot(dx, dy);
+
+        if (state.phase === 'fold') {
+          // Swipe OR tap triggers fold step cleanly
+          if (dist < 18 || dist > 26) {
+            triggerFoldStep();
+          }
+        } else if (state.phase === 'punch') {
+          if (state.pointer.valid) {
+            state.punches.push({
+              x: state.pointer.clampedX,
+              y: state.pointer.clampedY,
+              shape: state.shape,
+              r: getEffectiveRadius(state.punchSize)
+            });
+            AudioFX.playPunch();
+            const shapeName = SHAPE_NAMES[state.shape] || 'lỗ';
+            showToast(`Minh Khôi vừa bấm 1 hình ${shapeName}!`);
+            updateUI();
+          } else {
+            AudioFX.playBump();
+            showToast('Minh Khôi chạm vào giữa tờ giấy nhé!');
+          }
+        }
+
+        state.pointer.active = false;
+      });
+
+      el.canvas.addEventListener('pointercancel', () => {
+        state.pointer.active = false;
+      });
+
+      // ============================================================
+      // 11. GALLERY (localStorage)
+      // ============================================================
+      function loadGallery() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch {
+          return [];
+        }
+      }
+
+      function saveGallery(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function saveCurrentCreation() {
+        renderOffscreenUnfolded(state.punches, state.foldMode, state.colorId);
+        // Downscale thumbnail to keep localStorage lightweight
+        const thumb = document.createElement('canvas');
+        thumb.width = 240;
+        thumb.height = 240;
+        const tctx = thumb.getContext('2d');
+        tctx.drawImage(offPaper, 0, 0, 240, 240);
+        const dataUrl = thumb.toDataURL('image/png');
+
+        const list = loadGallery();
+        list.unshift({
+          id: Date.now(),
+          name: state.playMode === 'challenge'
+            ? CHALLENGES[state.challengeIdx].name
+            : FOLD_SPECS[state.foldMode].label,
+          sym: FOLD_SPECS[state.foldMode].sym,
+          img: dataUrl
+        });
+        if (list.length > 24) list.length = 24;
+        if (saveGallery(list)) {
+          AudioFX.playStars(2);
+          showToast('Đã lưu mẫu của Minh Khôi vào Sổ sưu tập!');
+        } else {
+          showToast('Bộ nhớ đầy, hãy xoá bớt mẫu cũ.');
+        }
+      }
+
+      function renderGalleryModal() {
+        const list = loadGallery();
+        el.galleryBody.innerHTML = '';
+        if (!list.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'Chưa có mẫu giấy nào. Minh Khôi hãy gấp, đục lỗ rồi bấm "Lưu mẫu" nhé! ✨';
+          el.galleryBody.appendChild(empty);
+          return;
+        }
+        const grid = document.createElement('div');
+        grid.className = 'gallery-grid';
+        list.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'gallery-card';
+          const img = document.createElement('img');
+          img.src = item.img;
+          img.alt = item.name;
+          const meta = document.createElement('div');
+          meta.className = 'gallery-meta';
+          meta.textContent = `${item.name} · ${item.sym}×`;
+          const actions = document.createElement('div');
+          actions.className = 'gallery-actions';
+
+          const dlBtn = document.createElement('button');
+          dlBtn.textContent = '⬇ Lưu ảnh';
+          dlBtn.addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.href = item.img;
+            a.download = `gap-giay-${item.id}.png`;
+            a.click();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'del';
+          delBtn.textContent = 'Xoá';
+          delBtn.addEventListener('click', () => {
+            const next = loadGallery().filter((x) => x.id !== item.id);
+            saveGallery(next);
+            renderGalleryModal();
+          });
+
+          actions.append(dlBtn, delBtn);
+          card.append(img, meta, actions);
+          grid.appendChild(card);
+        });
+        el.galleryBody.appendChild(grid);
+      }
+
+      // ============================================================
+      // 12. BUTTON BINDINGS & INIT
+      // ============================================================
+      function initControls() {
+        // Color dots
+        PAPER_COLORS.forEach((c) => {
+          const b = document.createElement('button');
+          b.className = 'color-dot';
+          b.dataset.color = c.id;
+          b.title = c.name;
+          b.setAttribute('aria-label', c.name);
+          b.style.background = c.rainbow
+            ? 'conic-gradient(#fb7185, #fbbf24, #34d399, #38bdf8, #c084fc, #fb7185)'
+            : `linear-gradient(135deg, ${c.a}, ${c.b})`;
+          b.addEventListener('click', () => {
+            AudioFX.ensure();
+            state.colorId = c.id;
+            updateUI();
+          });
+          el.colorRow.appendChild(b);
+        });
+
+        // Challenge pills
+        CHALLENGES.forEach((c, idx) => {
+          const b = document.createElement('button');
+          b.className = 'chal-pill';
+          b.textContent = `${c.icon} ${c.name}`;
+          b.addEventListener('click', () => {
+            AudioFX.ensure();
+            state.challengeIdx = idx;
+            resetPaper(true);
+          });
+          el.challengeStrip.appendChild(b);
+        });
+
+        // Mode switch
+        el.modeFreeBtn.addEventListener('click', () => {
+          AudioFX.ensure();
+          state.playMode = 'free';
+          resetPaper(false);
+        });
+        el.modeChalBtn.addEventListener('click', () => {
+          AudioFX.ensure();
+          state.playMode = 'challenge';
+          resetPaper(true);
+        });
+
+        // Fold buttons
+        document.querySelectorAll('.fold-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.playMode === 'challenge') return;
+            AudioFX.ensure();
+            state.foldMode = btn.dataset.fold;
+            state.foldLevel = 0;
+            updateUI();
+          });
+        });
+
+        // Shape buttons
+        document.querySelectorAll('.shape-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            AudioFX.ensure();
+            state.shape = btn.dataset.shape;
+            AudioFX.playPunch();
+            updateUI();
+          });
+        });
+
+        // Size buttons
+        document.querySelectorAll('.size-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            AudioFX.ensure();
+            state.punchSize = Number(btn.dataset.size);
+            updateUI();
+          });
+        });
+
+        // Actions
+        el.doFoldBtn.addEventListener('click', () => {
+          AudioFX.ensure();
+          triggerFoldStep();
+        });
+        el.undoBtn.addEventListener('click', () => {
+          if (!state.punches.length) return;
+          state.punches.pop();
+          AudioFX.playUndo();
+          showToast('Minh Khôi vừa hoàn tác 1 lỗ!');
+          updateUI();
+        });
+        el.clearBtn.addEventListener('click', () => {
+          if (!state.punches.length) return;
+          state.punches = [];
+          AudioFX.playUndo();
+          showToast('Minh Khôi đã làm mới tờ giấy!');
+          updateUI();
+        });
+        el.openBtn.addEventListener('click', () => {
+          AudioFX.ensure();
+          if (!state.punches.length) {
+            showToast('Minh Khôi đục ít nhất 1 lỗ trước nhé!');
+            return;
+          }
+          triggerUnfold();
+        });
+        el.refoldBtn.addEventListener('click', () => {
+          AudioFX.ensure();
+          state.foldLevel = FOLD_SPECS[state.foldMode].steps.length;
+          state.phase = 'punch';
+          el.resultOverlay.classList.add('hidden');
+          computeViewTransform();
+          updateUI();
+        });
+        el.saveBtn.addEventListener('click', () => {
+          AudioFX.ensure();
+          saveCurrentCreation();
+        });
+        el.newBtn.addEventListener('click', () => {
+          AudioFX.ensure();
+          if (state.playMode === 'challenge') {
+            state.challengeIdx = (state.challengeIdx + 1) % CHALLENGES.length;
+          }
+          resetPaper(true);
+        });
+
+        // Hint toggle
+        el.hintBtn.addEventListener('click', () => {
+          state.showHint = !state.showHint;
+          updateUI();
+        });
+
+        // Header buttons
+        el.soundBtn.addEventListener('click', () => {
+          const muted = AudioFX.toggle();
+          el.soundBtn.textContent = muted ? '🔇' : '🔊';
+          el.soundBtn.classList.toggle('muted', muted);
+        });
+        el.galleryBtn.addEventListener('click', () => {
+          renderGalleryModal();
+          el.galleryModal.classList.remove('hidden');
+        });
+        el.closeGalleryBtn.addEventListener('click', () => el.galleryModal.classList.add('hidden'));
+        el.galleryModal.addEventListener('click', (e) => {
+          if (e.target === el.galleryModal) el.galleryModal.classList.add('hidden');
+        });
+        el.helpBtn.addEventListener('click', () => el.helpModal.classList.remove('hidden'));
+        el.closeHelpBtn.addEventListener('click', () => el.helpModal.classList.add('hidden'));
+        el.helpModal.addEventListener('click', (e) => {
+          if (e.target === el.helpModal) el.helpModal.classList.add('hidden');
+        });
+
+        // Unlock audio on returning to tab
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && AudioFX.ctx && AudioFX.ctx.state === 'suspended' && !AudioFX.muted) {
+            AudioFX.ctx.resume().catch(() => {});
+          }
+        });
+      }
+
+      // Register Service Worker for offline play on GitHub Pages (HTTPS)
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Start!
+      initControls();
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 150));
+      updateUI();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

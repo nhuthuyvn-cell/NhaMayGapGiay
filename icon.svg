@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Nhà Máy Gấp Giấy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="50%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(256 256)">
+    <rect x="-156" y="-156" width="312" height="312" rx="28" fill="url(#paper)" stroke="#ffffff" stroke-width="10"/>
+    <!-- Symmetric cutout preview -->
+    <circle cx="0" cy="0" r="32" fill="#fff7ed"/>
+    <path d="M0 -116 L16 -84 L50 -80 L24 -58 L30 -24 L0 -42 L-30 -24 L-24 -58 L-50 -80 L-16 -84 Z" fill="#fff7ed"/>
+    <path d="M0 116 L16 84 L50 80 L24 58 L30 24 L0 42 L-30 24 L-24 58 L-50 80 L-16 84 Z" fill="#fff7ed"/>
+    <circle cx="-92" cy="0" r="22" fill="#fff7ed"/>
+    <circle cx="92" cy="0" r="22" fill="#fff7ed"/>
+    <path d="M-92 -92 L-64 -76 L-76 -64 Z" fill="#fff7ed"/>
+    <path d="M92 -92 L64 -76 L76 -64 Z" fill="#fff7ed"/>
+    <path d="M-92 92 L-64 76 L-76 64 Z" fill="#fff7ed"/>
+    <path d="M92 92 L64 76 L76 64 Z" fill="#fff7ed"/>
+    <!-- Fold crease hint -->
+    <line x1="0" y1="-156" x2="0" y2="156" stroke="rgba(255,255,255,0.5)" stroke-width="4" stroke-dasharray="10 10"/>
+    <line x1="-156" y1="0" x2="156" y2="0" stroke="rgba(255,255,255,0.5)" stroke-width="4" stroke-dasharray="10 10"/>
+  </g>
+</svg>
